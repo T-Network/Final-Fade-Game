@@ -3,6 +3,9 @@ public class GameManager {
     private Player player; 
     private GameManager() {
         player = new Player("Kai", 100, 25, 5);
+        player.activateOverdrive();
+        System.out.println("Attack with Overdrive: " + player.getEffectiveAttack());
+        player.activateReapersCalling();
 
     }
     public static GameManager getInstance() {
@@ -19,4 +22,7 @@ public class GameManager {
         System.out.println("Base Attack: " + player.getBaseAttack());
         System.out.println("Defence: " + player.getBaseDefense());
     }
+
+    
+    
 }

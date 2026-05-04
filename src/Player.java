@@ -64,5 +64,15 @@ public class Player extends Character{
             System.out.println("Health too high activate Reaper's calling");
         }
     }
+
+    public int useBlackMamba() {
+        if (reapersCallingActive) {
+            System.out.println("THE BLACK MAMBAAAAAAAA!!!!!!");
+            return getEffectiveAttack() * 5;
+        } else {
+            System.out.println("This technique is only accessible during Reaper's Calling.");
+            return 0;
+        }
+    }
    
 }
