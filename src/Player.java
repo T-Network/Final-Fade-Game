@@ -26,5 +26,34 @@ public class Player extends Character{
     public boolean isReapersCallingActive() {
         return reapersCallingActive;
     }
+    public double getOverdriveMultiplier () {
+        if (level >=6) {
+            return 2.5;
+        } else if (level >=4) {
+            return 2.0;
+        } else if (level >= 2) {
+            return 1.5;
+        }
+        return 1.0;
+    }
+    public int getEffectiveAttack() {
+        double multiplier = 1.0;
+
+        if (overdriveActive) {
+            multiplier = getOverdriveMultiplier();
+        }
+        if (reapersCallingActive) {
+            multiplier = 3.5;
+        }
+
+        return (int) (getBaseAttack() * multiplier);
+    }
+
+    public void activateOverdrive() {
+        if (!overdriveActive) {
+            overdriveActive = true;
+            System.out.println("Overdrive activated!");
+        }
+    }
    
 }
