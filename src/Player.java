@@ -55,5 +55,14 @@ public class Player extends Character{
             System.out.println("Overdrive activated!");
         }
     }
+
+    public void activateReapersCalling () {
+        if (getHealth() <= getMaxHealth() * 0.1) {
+            reapersCallingActive = true;
+            System.out.println("REAPER'S CALLING ACTIVATED!");
+        } else {
+            System.out.println("Health too high activate Reaper's calling");
+        }
+    }
    
 }
