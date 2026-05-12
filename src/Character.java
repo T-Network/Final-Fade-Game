@@ -28,7 +28,33 @@ public class Character {
     public int getBaseAttack() {
         return baseAttack;
     }
-    public int getBaseDefense() {
+    public int getBaseDefence() {
         return baseDefence;
+    }
+
+    public void takeDamage(int incomingDamage) {
+        int finalDamage = incomingDamage - baseDefence;
+
+        if (finalDamage < 1){
+            finalDamage = 1;
+        }
+
+        health -= finalDamage;
+
+        if (health < 0) {
+            health = 0;
+        }
+
+        System.out.println(name + " took " + finalDamage + " damage.");
+    }
+
+    protected void setHealth(int newHealth) {
+        if (newHealth < 0) {
+            health = 0;
+        } else if (newHealth > maxHealth) {
+            health = maxHealth;
+        } else {
+            health = newHealth;
+        }
     }
 }
