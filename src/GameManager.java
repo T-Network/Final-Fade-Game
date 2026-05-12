@@ -21,6 +21,12 @@ public class GameManager {
         System.out.println("HP: " + player.getHealth() + "/" + player.getMaxHealth());
         System.out.println("Base Attack: " + player.getBaseAttack());
         System.out.println("Defence: " + player.getBaseDefence());
+        Enemy goblin = new Enemy("Goblin", 50, 10, 2, 20);
+
+        System.out.println("Enemy: " + goblin.getName());
+        System.out.println("Enemy HP: " + goblin.getHealth());
+        System.out.println("Enemy Attack: " + goblin.getBaseAttack());
+        System.out.println("XP Reward: " + goblin.getXpReward());
     }
 
     
