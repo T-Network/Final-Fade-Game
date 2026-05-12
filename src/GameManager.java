@@ -31,7 +31,7 @@ public class GameManager {
 
         EnemyFactory factory = new EnemyFactory();
 
-        Enemy floorOneEnemy = factory.createEnemy(1);
+        Enemy floorOneEnemy = factory.createEnemy(1,1);
         Enemy floorOneBoss = factory.createBoss(1);
 
         System.out.println("Factory enemy: " + floorOneEnemy.getName());
