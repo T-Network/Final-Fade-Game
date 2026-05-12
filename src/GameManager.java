@@ -20,7 +20,7 @@ public class GameManager {
         System.out.println("Level: " + player.getLevel());
         System.out.println("HP: " + player.getHealth() + "/" + player.getMaxHealth());
         System.out.println("Base Attack: " + player.getBaseAttack());
-        System.out.println("Defence: " + player.getBaseDefense());
+        System.out.println("Defence: " + player.getBaseDefence());
     }
 
     

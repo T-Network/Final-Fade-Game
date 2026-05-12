@@ -4,10 +4,10 @@ public class Player extends Character{
     private boolean overdriveActive; 
     private boolean reapersCallingActive; 
     
-    public Player(String name, int maxHealth, int baseAttack, int basedefense) {
-        super(name, maxHealth, baseAttack, basedefense);
+    public Player(String name, int maxHealth, int baseAttack, int baseDefence) {
+        super(name, maxHealth, baseAttack, baseDefence);
         this.level = 1;
-        this.xp = 0;
+        this.xp = 0;    
         this.overdriveActive = false;
         this.reapersCallingActive = false;
     }
@@ -50,10 +50,17 @@ public class Player extends Character{
     }
 
     public void activateOverdrive() {
-        if (!overdriveActive) {
-            overdriveActive = true;
-            System.out.println("Overdrive activated!");
+        if (overdriveActive) {
+            System.out.println("Overdrive is already active.");
+            return;
         }
+        if (level < 2) {
+            System.out.println("Overdive not unlocked yet");
+            return;
+        }
+
+        overdriveActive = true;
+        System.out.println("Overdrive Activated");
     }
 
     public void activateReapersCalling () {
@@ -62,6 +69,17 @@ public class Player extends Character{
             System.out.println("REAPER'S CALLING ACTIVATED!");
         } else {
             System.out.println("Health too high activate Reaper's calling");
+        }
+    }
+    
+    public void endReapersCalling() {
+        if (reapersCallingActive) {
+            reapersCallingActive = false; 
+
+            int drawbackHealth = (int)(getMaxHealth() * 0.05);
+            setHealth(Math.max(1, drawbackHealth));
+
+            System.out.println("Your chakra is fading... this really is the end isn't it...");
         }
     }
 
@@ -74,5 +92,6 @@ public class Player extends Character{
             return 0;
         }
     }
+
    
 }
