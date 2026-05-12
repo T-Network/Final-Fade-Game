@@ -27,8 +27,16 @@ public class GameManager {
         System.out.println("Enemy HP: " + goblin.getHealth());
         System.out.println("Enemy Attack: " + goblin.getBaseAttack());
         System.out.println("XP Reward: " + goblin.getXpReward());
-    }
+        
+
+        EnemyFactory factory = new EnemyFactory();
+
+        Enemy floorOneEnemy = factory.createEnemy(1);
+        Enemy floorOneBoss = factory.createBoss(1);
+
+        System.out.println("Factory enemy: " + floorOneEnemy.getName());
+        System.out.println("Factory boss: " + floorOneBoss.getName());
 
     
-    
+    }
 }
