@@ -19,6 +19,25 @@ public class Player extends Character{
         return xp;
     }
 
+    public void xpGain(int amount) {
+        xp += amount;
+        System.out.println(getName() + " gained " + amount + " XP.");
+
+        if (xp >= levelReq()) {
+            levelUp();
+        }
+    }
+
+    private int levelReq() {
+        return level * 100;
+    }
+
+    private void levelUp() {
+        xp = 0;
+        level++;
+        System.out.println(getName() + " has reached Level " + level + "!");
+    }
+
     public boolean isOverdriveActive() {
         return overdriveActive;
     }
