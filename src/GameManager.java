@@ -3,40 +3,49 @@ public class GameManager {
     private Player player; 
     private GameManager() {
         player = new Player("Kai", 100, 25, 5);
-        player.activateOverdrive();
-        System.out.println("Attack with Overdrive: " + player.getEffectiveAttack());
-        player.activateReapersCalling();
-
     }
     public static GameManager getInstance() {
         if (instance == null) {
             instance = new GameManager();
         }
+        
         return instance; 
     }
     public void startGame() {
+        EnemyFactory factory = new EnemyFactory();
+        BattleSystem battleSystem = new BattleSystem();
+
         System.out.println("Game Starting...");
         System.out.println("Player created: " + player.getName());
-        System.out.println("Level: " + player.getLevel());
-        System.out.println("HP: " + player.getHealth() + "/" + player.getMaxHealth());
-        System.out.println("Base Attack: " + player.getBaseAttack());
-        System.out.println("Defence: " + player.getBaseDefence());
-        Enemy goblin = new Enemy("Goblin", 50, 10, 2, 20);
 
-        System.out.println("Enemy: " + goblin.getName());
-        System.out.println("Enemy HP: " + goblin.getHealth());
-        System.out.println("Enemy Attack: " + goblin.getBaseAttack());
-        System.out.println("XP Reward: " + goblin.getXpReward());
-        
+        for (int floorNumber = 1; floorNumber <= 4; floorNumber++) {
+            System.out.println("\n===== FLOOR " + floorNumber + " =====");
 
-        EnemyFactory factory = new EnemyFactory();
+            for (int fightNumber = 1; fightNumber <= 3; fightNumber++) {
+                System.out.println("Fight " + fightNumber);
 
-        Enemy floorOneEnemy = factory.createEnemy(1,1);
-        Enemy floorOneBoss = factory.createBoss(1);
+                Enemy enemy = factory.createEnemy(floorNumber, fightNumber);
+                battleSystem.startBattle(player, enemy);
 
-        System.out.println("Factory enemy: " + floorOneEnemy.getName());
-        System.out.println("Factory boss: " + floorOneBoss.getName());
+                if (!player.alive()) {
+                    System.out.println("Game over. " + player.getName() + " has fallen.");
+                    return;
+                }
+            }
 
-    
+            System.out.println("\n===== FLOOR " + floorNumber + " BOSSROOM =====");
+
+            Enemy boss = factory.createBoss(floorNumber);
+            battleSystem.startBattle(player, boss);
+
+            if (!player.alive()) {
+                System.out.println("Game over. " + player.getName() + " was defeated by the " + boss.getName());
+                return;
+            }
+
+            System.out.println(player.getName() + " cleared Floor " + floorNumber + "!");
+        }
+
+        System.out.println("\nYou are VICTORIOUS! " + player.getName() + " has cleared the dungeon!");
     }
 }
