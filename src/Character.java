@@ -57,4 +57,18 @@ public class Character {
             health = newHealth;
         }
     }
+
+    protected void increaseMaxHealth(int amount) {
+        maxHealth += amount;
+        health += amount;
+    }
+
+    protected void increaseBaseAttack(int amount) {
+        baseAttack += amount;
+    }
+    
+    protected void increaseBaseDefence(int amount) {
+        baseDefence += amount;
+    }
+
 }

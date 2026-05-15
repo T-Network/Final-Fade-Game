@@ -44,6 +44,7 @@ public class GameManager {
             }
 
             System.out.println(player.getName() + " cleared Floor " + floorNumber + "!");
+            player.floorReset();
         }
 
         System.out.println("\nYou are VICTORIOUS! " + player.getName() + " has cleared the dungeon!");

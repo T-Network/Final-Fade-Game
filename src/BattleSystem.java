@@ -9,6 +9,7 @@ public class BattleSystem {
 
             if (!enemy.alive()) {
                 System.out.println(enemy.getName() + " defeated!");
+                player.xpGain(enemy.getXpReward());
                 break;
             }
 
