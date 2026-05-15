@@ -22,14 +22,13 @@ public class Player extends Character{
     public void xpGain(int amount) {
         xp += amount;
         System.out.println(getName() + " gained " + amount + " XP.");
-
         if (xp >= levelReq()) {
             levelUp();
         }
     }
 
     private int levelReq() {
-        return level * 100;
+        return level * 50;
     }
 
     private void levelUp() {
@@ -97,10 +96,8 @@ public class Player extends Character{
     public void endReapersCalling() {
         if (reapersCallingActive) {
             reapersCallingActive = false; 
-
             int drawbackHealth = (int)(getMaxHealth() * 0.05);
             setHealth(Math.max(1, drawbackHealth));
-
             System.out.println("Your chakra is fading... this really is the end isn't it...");
         }
     }
@@ -113,6 +110,11 @@ public class Player extends Character{
             System.out.println("This technique is only accessible during Reaper's Calling.");
             return 0;
         }
+    }
+
+    public void floorReset() {
+        setHealth(getMaxHealth());
+        System.out.println(getName() + " activated Full Recovery. All stats are refreshed.");
     }
 
    
