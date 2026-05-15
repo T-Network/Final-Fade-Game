@@ -35,6 +35,9 @@ public class Player extends Character{
     private void levelUp() {
         xp = 0;
         level++;
+        increaseMaxHealth(15);
+        increaseBaseAttack(3);
+        increaseBaseDefence(1);
         System.out.println(getName() + " has reached Level " + level + "!");
     }
 
