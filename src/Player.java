@@ -3,6 +3,7 @@ public class Player extends Character{
     private int xp;
     private boolean overdriveActive; 
     private boolean reapersCallingActive; 
+
     
     public Player(String name, int maxHealth, int baseAttack, int baseDefence) {
         super(name, maxHealth, baseAttack, baseDefence);
@@ -70,18 +71,33 @@ public class Player extends Character{
         return (int) (getBaseAttack() * multiplier);
     }
 
+    public boolean canUseOverdrive() {
+        return level >= 2 && !overdriveActive;
+    }
+
     public void activateOverdrive() {
         if (overdriveActive) {
             System.out.println("Overdrive is already active.");
             return;
         }
         if (level < 2) {
-            System.out.println("Overdive not unlocked yet");
+            System.out.println("Overdrive not unlocked yet");
             return;
         }
 
         overdriveActive = true;
         System.out.println("Overdrive Activated");
+    }
+
+    public void deactivateOverdrive() {
+        if (overdriveActive) {
+            overdriveActive = false;
+            System.out.println("Overdrive faded.");
+        }
+    }
+
+    public boolean canUseReapersCalling() {
+        return getHealth() <= getMaxHealth() * 0.10 && !reapersCallingActive;
     }
 
     public void activateReapersCalling () {
@@ -102,6 +118,13 @@ public class Player extends Character{
         }
     }
 
+    public void deactivateReapersCalling() {
+        if (reapersCallingActive) {
+            reapersCallingActive = false;
+            System.out.println("Reaper's Calling faded.");
+        }
+    }
+
     public int useBlackMamba() {
         if (reapersCallingActive) {
             System.out.println("THE BLACK MAMBAAAAAAAA!!!!!!");
@@ -116,6 +139,8 @@ public class Player extends Character{
         setHealth(getMaxHealth());
         System.out.println(getName() + " activated Full Recovery. All stats are refreshed.");
     }
+
+    
 
    
 }
