@@ -1,9 +1,11 @@
 public class GameManager {
     private static GameManager instance;
     private Player player; 
+
     private GameManager() {
         player = new Player("Kai", 100, 25, 5);
     }
+
     public static GameManager getInstance() {
         if (instance == null) {
             instance = new GameManager();
@@ -11,6 +13,7 @@ public class GameManager {
         
         return instance; 
     }
+
     public void startGame() {
         EnemyFactory factory = new EnemyFactory();
         BattleSystem battleSystem = new BattleSystem();
@@ -27,6 +30,9 @@ public class GameManager {
                 Enemy enemy = factory.createEnemy(floorNumber, fightNumber);
                 battleSystem.startBattle(player, enemy);
 
+                player.deactivateOverdrive();
+                player.deactivateReapersCalling();
+
                 if (!player.alive()) {
                     System.out.println("Game over. " + player.getName() + " has fallen.");
                     return;
@@ -37,6 +43,9 @@ public class GameManager {
 
             Enemy boss = factory.createBoss(floorNumber);
             battleSystem.startBattle(player, boss);
+
+            player.deactivateOverdrive();
+            player.deactivateReapersCalling();
 
             if (!player.alive()) {
                 System.out.println("Game over. " + player.getName() + " was defeated by the " + boss.getName());
