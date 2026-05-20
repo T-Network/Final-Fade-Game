@@ -3,7 +3,7 @@ public class GameManager {
     private Player player;
 
     private GameManager() {
-        player = new Player("Kai", 100, 25, 5);
+        player = new Player("Asegun", 100, 25, 5);
     }
 
     public static GameManager getInstance() {
@@ -19,6 +19,34 @@ public class GameManager {
         BattleSystem battleSystem = new BattleSystem();
 
         System.out.println("Game Starting...");
+
+        System.out.println("""
+                ==================================================
+                                    FINAL FADE
+                ==================================================
+
+                No one remembers when the gates first appeared.
+
+                Only that humanity began to disappear soon after.
+
+                The deeper the dungeon...
+                the fewer who returned.
+
+                Most hunters died forgotten.
+
+                Others returned changed.
+
+                But one name continued to climb.
+
+                Kai.
+
+                And somewhere in the darkness...
+
+                something began waiting for him.
+
+                ==================================================
+                """);
+                
         System.out.println("Player created: " + player.getName());
         player.showStats();
 
@@ -64,7 +92,8 @@ public class GameManager {
             player.floorReset();
         }
 
-        //System.out.println("\nYou are VICTORIOUS! " + player.getName() + " has cleared the dungeon!");
+        // System.out.println("\nYou are VICTORIOUS! " + player.getName() + " has
+        // cleared the dungeon!");
     }
 
     private void runBossGauntlet(EnemyFactory factory, BattleSystem battleSystem) {
@@ -90,7 +119,6 @@ public class GameManager {
             }
 
             System.out.println(player.getName() + " defeated " + boss.getName() + "!");
-            
 
             if (bossNumber < 5) {
                 player.floorReset();
