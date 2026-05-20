@@ -58,7 +58,7 @@ public class EnemyFactory {
     } else if (bossNumber == 4) {
         return new BossEnemy("The Bell of Extinction", 850, 52, 30, 450, 3, 0);
     } else {
-        return new BossEnemy("The Dragonbane Emperor", 1400, 70, 45, 700, 3, 20);
+        return new BossEnemy("The Last Enemy of Mankind", 1400, 70, 45, 700, 3, 20);
     }
 }
 }
