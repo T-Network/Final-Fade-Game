@@ -1,6 +1,6 @@
 public class GameManager {
     private static GameManager instance;
-    private Player player; 
+    private Player player;
 
     private GameManager() {
         player = new Player("Kai", 100, 25, 5);
@@ -10,8 +10,8 @@ public class GameManager {
         if (instance == null) {
             instance = new GameManager();
         }
-        
-        return instance; 
+
+        return instance;
     }
 
     public void startGame() {
@@ -20,6 +20,7 @@ public class GameManager {
 
         System.out.println("Game Starting...");
         System.out.println("Player created: " + player.getName());
+        player.showStats();
 
         for (int floorNumber = 1; floorNumber <= 4; floorNumber++) {
             System.out.println("\n===== FLOOR " + floorNumber + " =====");
@@ -34,7 +35,8 @@ public class GameManager {
                 player.deactivateReapersCalling();
 
                 if (!player.alive()) {
-                    System.out.println("Game over. " + player.getName() + " has fallen.");
+                    System.out.println("Game over. " + player.getName()
+                            + " has fallen. Run the program again to restart (shortcut F5).");
                     return;
                 }
             }
@@ -48,7 +50,8 @@ public class GameManager {
             player.deactivateReapersCalling();
 
             if (!player.alive()) {
-                System.out.println("Game over. " + player.getName() + " was defeated by the " + boss.getName());
+                System.out.println("Game over. " + player.getName() + " was defeated by the " + boss.getName()
+                        + ". Run the program again to restart (shortcut F5).");
                 return;
             }
 

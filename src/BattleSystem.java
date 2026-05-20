@@ -5,7 +5,7 @@ public class BattleSystem {
     private Scanner scanner = new Scanner(System.in);
 
     public void startBattle(Player player, Enemy enemy) {
-        System.out.println("\nBattle Started: " + player.getName() + " vs " + enemy.getName());
+        System.out.println("\n\nBattle Started: " + player.getName() + " vs " + enemy.getName());
 
         while (player.alive() && enemy.alive()) {
             playerTurn(player, enemy);
@@ -20,7 +20,7 @@ public class BattleSystem {
             System.out.println(enemy.getName() + " attacks for " + enemyDamage);
             player.takeDamage(enemyDamage);
 
-            System.out.println(player.getName() + " HP: " + player.getHealth() + "/" + player.getMaxHealth());
+            System.out.println("\n" + player.getName() + " HP: " + player.getHealth() + "/" + player.getMaxHealth());
             System.out.println(enemy.getName() + " HP: " + enemy.getHealth() + "/" + enemy.getMaxHealth());
             
         }

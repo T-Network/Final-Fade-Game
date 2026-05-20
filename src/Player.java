@@ -1,17 +1,24 @@
-public class Player extends Character{
-    private int level; 
+public class Player extends Character {
+    private int level;
     private int xp;
-    private boolean overdriveActive; 
-    private boolean reapersCallingActive; 
+    private boolean overdriveActive;
+    private boolean reapersCallingActive;
 
-    
     public Player(String name, int maxHealth, int baseAttack, int baseDefence) {
         super(name, maxHealth, baseAttack, baseDefence);
         this.level = 1;
-        this.xp = 0;    
+        this.xp = 0;
         this.overdriveActive = false;
         this.reapersCallingActive = false;
     }
+
+    public void showStats() {
+        System.out.println(getName() + " | Level " + level + " | XP " + xp + "/" + levelReq()
+                + " | HP " + getHealth() + "/" + getMaxHealth()
+                + " | Attack " + getBaseAttack()
+                + " | Defence " + getBaseDefence());
+    }
+
     public int getLevel() {
         return level;
     }
@@ -22,7 +29,7 @@ public class Player extends Character{
 
     public void xpGain(int amount) {
         xp += amount;
-        System.out.println(getName() + " gained " + amount + " XP.");
+        System.out.println("\n\n" + getName() + " gained " + amount + " XP.");
         if (xp >= levelReq()) {
             levelUp();
         }
@@ -35,10 +42,16 @@ public class Player extends Character{
     private void levelUp() {
         xp = 0;
         level++;
-        increaseMaxHealth(15);
-        increaseBaseAttack(3);
-        increaseBaseDefence(1);
-        System.out.println(getName() + " has reached Level " + level + "!");
+        increaseMaxHealth(25);
+        increaseBaseAttack(5);
+        increaseBaseDefence(2);
+        
+        System.out.println("\nLEVEL UP! " + getName() + " reached Level " + level +
+                " | Max HP +25 | Attack +5 | Defence +2");
+
+        if (level == 2) {
+            System.out.println("Overdrive unlocked: boosts attack based on level.");
+        }
     }
 
     public boolean isOverdriveActive() {
@@ -48,16 +61,18 @@ public class Player extends Character{
     public boolean isReapersCallingActive() {
         return reapersCallingActive;
     }
-    public double getOverdriveMultiplier () {
-        if (level >=6) {
+
+    public double getOverdriveMultiplier() {
+        if (level >= 6) {
             return 2.5;
-        } else if (level >=4) {
+        } else if (level >= 4) {
             return 2.0;
         } else if (level >= 2) {
             return 1.5;
         }
         return 1.0;
     }
+
     public int getEffectiveAttack() {
         double multiplier = 1.0;
 
@@ -97,22 +112,22 @@ public class Player extends Character{
     }
 
     public boolean canUseReapersCalling() {
-        return getHealth() <= getMaxHealth() * 0.10 && !reapersCallingActive;
+        return getHealth() <= getMaxHealth() * 0.25 && !reapersCallingActive;
     }
 
-    public void activateReapersCalling () {
-        if (getHealth() <= getMaxHealth() * 0.1) {
+    public void activateReapersCalling() {
+        if (getHealth() <= getMaxHealth() * 0.25) {
             reapersCallingActive = true;
             System.out.println("REAPER'S CALLING ACTIVATED!");
         } else {
             System.out.println("Health too high activate Reaper's calling");
         }
     }
-    
+
     public void endReapersCalling() {
         if (reapersCallingActive) {
-            reapersCallingActive = false; 
-            int drawbackHealth = (int)(getMaxHealth() * 0.05);
+            reapersCallingActive = false;
+            int drawbackHealth = (int) (getMaxHealth() * 0.1);
             setHealth(Math.max(1, drawbackHealth));
             System.out.println("Your chakra is fading... this really is the end isn't it...");
         }
@@ -140,7 +155,4 @@ public class Player extends Character{
         System.out.println(getName() + " activated Full Recovery. All stats are refreshed.");
     }
 
-    
-
-   
 }
