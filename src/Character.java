@@ -13,6 +13,13 @@ public class Character {
         this.baseDefence = baseDefence; 
     }
 
+    public void showStats() {
+    System.out.println(getName()
+            + " | HP " + getHealth() + "/" + getMaxHealth()
+            + " | Attack " + getBaseAttack()
+            + " | Defence " + getBaseDefence());
+}
+
     public boolean alive() {
         return health > 0; 
     }
