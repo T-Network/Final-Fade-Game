@@ -44,7 +44,8 @@ public class BattleSystem {
         boolean validTurn = false;
 
         while (!validTurn) {
-            System.out.println("\nChoose your action:");
+            System.out.println("\nChoose your action: (Number)");
+            System.out.println("0. Help");
             System.out.println("1. Attack");
 
             if (player.canUseOverdrive()) {
@@ -71,6 +72,18 @@ public class BattleSystem {
             }
 
             switch (choice) {
+                case 0:
+                    System.out.println("\n===== HELP MENU =====");
+                    System.out.println("1 = Normal Attack");
+                    System.out.println("2 = Activate Overdrive");
+                    System.out.println("3 = Activate Reaper's Calling");
+                    System.out.println("4 = Black Mamba");
+                    System.out.println("\nOverdrive and Reaper's calling are transformation that boosts attack power.");
+                    System.out.println("Reaper's Calling unlocks at low HP.");
+                    System.out.println("Black Mamba is the ultimate attack that is only usable during Reaper's Calling.");
+                    System.out.println("=====================");
+                    break;
+                    
                 case 1:
                     int damage = player.getEffectiveAttack();
                     System.out.println(player.getName() + " attacks for " + damage);
