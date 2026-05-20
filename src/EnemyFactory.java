@@ -56,7 +56,7 @@ public class EnemyFactory {
     } else if (bossNumber == 3) {
         return new BossEnemy("The Thousand-Eyed Horror", 700, 110, 15, 400, 1, 0);
     } else if (bossNumber == 4) {
-        return new BossEnemy("The Bell of Extinction", 900, 60, 30, 450, 3, 0);
+        return new BossEnemy("The Bell of Extinction", 850, 52, 30, 450, 3, 0);
     } else {
         return new BossEnemy("The Dragonbane Emperor", 1400, 70, 45, 700, 3, 20);
     }
