@@ -8,7 +8,8 @@ public class BossEnemy extends Enemy {
         this.damageReduction = 0;
     }
 
-    public BossEnemy(String name, int maxHealth, int baseAttack, int baseDefence, int xpReward, int attackCount, int damageReduction) {
+    public BossEnemy(String name, int maxHealth, int baseAttack, int baseDefence, int xpReward, int attackCount,
+            int damageReduction) {
         super(name, maxHealth, baseAttack, baseDefence, xpReward);
         this.attackCount = attackCount;
         this.damageReduction = damageReduction;

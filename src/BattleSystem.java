@@ -80,10 +80,11 @@ public class BattleSystem {
                     System.out.println("4 = Black Mamba");
                     System.out.println("\nOverdrive and Reaper's calling are transformation that boosts attack power.");
                     System.out.println("Reaper's Calling unlocks at low HP.");
-                    System.out.println("Black Mamba is the ultimate attack that is only usable during Reaper's Calling.");
+                    System.out
+                            .println("Black Mamba is the ultimate attack that is only usable during Reaper's Calling.");
                     System.out.println("=====================");
                     break;
-                    
+
                 case 1:
                     int damage = player.getEffectiveAttack();
                     System.out.println(player.getName() + " attacks for " + damage);

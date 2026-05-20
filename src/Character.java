@@ -3,38 +3,43 @@ public class Character {
     private int health;
     private int maxHealth;
     private int baseAttack;
-    private int baseDefence; 
+    private int baseDefence;
 
     public Character(String name, int maxHealth, int baseAttack, int baseDefence) {
         this.name = name;
         this.maxHealth = maxHealth;
         this.health = maxHealth;
         this.baseAttack = baseAttack;
-        this.baseDefence = baseDefence; 
+        this.baseDefence = baseDefence;
     }
 
     public void showStats() {
-    System.out.println(getName()
-            + " | HP " + getHealth() + "/" + getMaxHealth()
-            + " | Attack " + getBaseAttack()
-            + " | Defence " + getBaseDefence());
-}
+        System.out.println(getName()
+                + " | HP " + getHealth() + "/" + getMaxHealth()
+                + " | Attack " + getBaseAttack()
+                + " | Defence " + getBaseDefence());
+    }
 
     public boolean alive() {
-        return health > 0; 
+        return health > 0;
     }
+
     public String getName() {
         return name;
     }
+
     public int getHealth() {
         return health;
     }
+
     public int getMaxHealth() {
         return maxHealth;
     }
+
     public int getBaseAttack() {
         return baseAttack;
     }
+
     public int getBaseDefence() {
         return baseDefence;
     }
@@ -42,7 +47,7 @@ public class Character {
     public void takeDamage(int incomingDamage) {
         int finalDamage = incomingDamage - baseDefence;
 
-        if (finalDamage < 1){
+        if (finalDamage < 1) {
             finalDamage = 1;
         }
 
@@ -73,7 +78,7 @@ public class Character {
     protected void increaseBaseAttack(int amount) {
         baseAttack += amount;
     }
-    
+
     protected void increaseBaseDefence(int amount) {
         baseDefence += amount;
     }

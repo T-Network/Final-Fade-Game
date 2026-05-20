@@ -203,7 +203,7 @@ public class Player extends Character {
         setHealth(getMaxHealth());
 
         System.out.println("""
-            
+
                 *The deeper Asegun walks into the Final Fade...*
 
                 *the more the darkness begins to recognise him.*
