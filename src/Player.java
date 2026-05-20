@@ -101,13 +101,23 @@ public class Player extends Character {
         }
 
         overdriveActive = true;
-        System.out.println("Overdrive Activated");
+        System.out.println("""
+                Asegun closes his eyes.
+
+                "I must push through..."
+
+                "Focus..."
+
+                "GIVE ME MORE!"
+
+                OVERDRIVE ACTIVATED!
+                """);
     }
 
     public void deactivateOverdrive() {
         if (overdriveActive) {
             overdriveActive = false;
-            System.out.println("Overdrive faded.");
+            System.out.println("Overdrive has faded.");
         }
     }
 
@@ -118,31 +128,59 @@ public class Player extends Character {
     public void activateReapersCalling() {
         if (getHealth() <= getMaxHealth() * 0.3) {
             reapersCallingActive = true;
-            System.out.println("REAPER'S CALLING ACTIVATED!");
+            System.out.println("""
+                    A cold voice whispers from the darkness...
+
+                    "Your life ends here."
+
+                    Asegun grits his teeth.
+
+                    "No..."
+
+                    "I'M NOT DONE YET!"
+
+                    REAPER'S CALLING ACTIVATED!
+                    """);
         } else {
             System.out.println("Health too high activate Reaper's calling");
         }
     }
 
-    public void endReapersCalling() {
-        if (reapersCallingActive) {
-            reapersCallingActive = false;
-            int drawbackHealth = (int) (getMaxHealth() * 0.1);
-            setHealth(Math.max(1, drawbackHealth));
-            System.out.println("Your chakra is fading... this really is the end isn't it...");
-        }
-    }
-
+    /*
+     * public void endReapersCalling() {
+     * if (reapersCallingActive) {
+     * reapersCallingActive = false;
+     * int drawbackHealth = (int) (getMaxHealth() * 0.1);
+     * setHealth(Math.max(1, drawbackHealth));
+     * System.out.
+     * println("Your chakra is fading... this really is the end isn't it...");
+     * }
+     * }
+     */
     public void deactivateReapersCalling() {
         if (reapersCallingActive) {
             reapersCallingActive = false;
-            System.out.println("Reaper's Calling faded.");
+            System.out.println("""
+                    The Reaper's voice fades into silence...
+
+                    Asegun falls to one knee.
+
+                    "...this power..."
+
+                    "...where is it going?"
+
+                    The darkness slowly leaves his body.
+                    """);
         }
     }
 
     public int useBlackMamba() {
         if (reapersCallingActive) {
-            System.out.println("THE BLACK MAMBAAAAAAAA!!!!!!");
+            System.out.println("""
+                    Asegun forces every remaining fragment of his life force into one final strike...
+
+                    THE BLACK MAMBAAAAAAAA!!!!!!
+                    """);
             return getEffectiveAttack() * 5;
         } else {
             System.out.println("This technique is only accessible during Reaper's Calling.");
