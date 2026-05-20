@@ -38,7 +38,7 @@ public class GameManager {
 
                 But one name continued to climb.
 
-                Kai.
+                Asegun.
 
                 And somewhere in the darkness...
 
@@ -46,7 +46,7 @@ public class GameManager {
 
                 ==================================================
                 """);
-                
+
         System.out.println("Player created: " + player.getName());
         player.showStats();
 
@@ -59,7 +59,7 @@ public class GameManager {
             }
 
             for (int fightNumber = 1; fightNumber <= 3; fightNumber++) {
-                System.out.println("Fight " + fightNumber);
+                System.out.println("\n\nFight " + fightNumber);
 
                 Enemy enemy = factory.createEnemy(floorNumber, fightNumber);
                 battleSystem.startBattle(player, enemy);

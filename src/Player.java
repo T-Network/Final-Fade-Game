@@ -29,7 +29,7 @@ public class Player extends Character {
 
     public void xpGain(int amount) {
         xp += amount;
-        System.out.println("\n\n" + getName() + " gained " + amount + " XP.");
+        System.out.println("\n" + getName() + " gained " + amount + " XP.");
         if (xp >= levelReq()) {
             levelUp();
         }
@@ -129,6 +129,7 @@ public class Player extends Character {
         if (getHealth() <= getMaxHealth() * 0.3) {
             reapersCallingActive = true;
             System.out.println("""
+
                     A cold voice whispers from the darkness...
 
                     "Your life ends here."
@@ -161,6 +162,7 @@ public class Player extends Character {
         if (reapersCallingActive) {
             reapersCallingActive = false;
             System.out.println("""
+
                     The Reaper's voice fades into silence...
 
                     Asegun falls to one knee.
@@ -177,6 +179,7 @@ public class Player extends Character {
     public int useBlackMamba() {
         if (reapersCallingActive) {
             System.out.println("""
+                
                     Asegun forces every remaining fragment of his life force into one final strike...
 
                     THE BLACK MAMBAAAAAAAA!!!!!!
