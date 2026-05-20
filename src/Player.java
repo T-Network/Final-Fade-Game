@@ -102,15 +102,15 @@ public class Player extends Character {
 
         overdriveActive = true;
         System.out.println("""
-                Asegun closes his eyes.
+                *Asegun closes his eyes.*
 
-                "I must push through..."
+                *"I must push through..."*
 
-                "Focus..."
+                *"Focus..."*
 
-                "GIVE ME MORE!"
+                *"GIVE ME MORE!"*
 
-                OVERDRIVE ACTIVATED!
+                *OVERDRIVE ACTIVATED!*
                 """);
     }
 
@@ -130,17 +130,17 @@ public class Player extends Character {
             reapersCallingActive = true;
             System.out.println("""
 
-                    A cold voice whispers from the darkness...
+                    *A cold voice whispers from the darkness...*
 
-                    "Your life ends here."
+                    *"Your life ends here."*
 
-                    Asegun grits his teeth.
+                    *Asegun grits his teeth.*
 
-                    "No..."
+                    *"No..."*
 
-                    "I'M NOT DONE YET!"
+                    *"I'M NOT DONE YET!"*
 
-                    REAPER'S CALLING ACTIVATED!
+                    *REAPER'S CALLING ACTIVATED!*
                     """);
         } else {
             System.out.println("Health too high activate Reaper's calling");
@@ -163,15 +163,15 @@ public class Player extends Character {
             reapersCallingActive = false;
             System.out.println("""
 
-                    The Reaper's voice fades into silence...
+                    *The Reaper's voice fades into silence...*
 
-                    Asegun falls to one knee.
+                    *Asegun falls to one knee.*
 
-                    "...this power..."
+                    *"...this power..."*
 
-                    "...where is it going?"
+                    *"...where is it going?"*
 
-                    The darkness slowly leaves his body.
+                    *The darkness slowly leaves his body.*
                     """);
         }
     }
@@ -179,10 +179,10 @@ public class Player extends Character {
     public int useBlackMamba() {
         if (reapersCallingActive) {
             System.out.println("""
-                
-                    Asegun forces every remaining fragment of his life force into one final strike...
 
-                    THE BLACK MAMBAAAAAAAA!!!!!!
+                    *Asegun forces every remaining fragment of his life force into one final strike...*
+
+                    *THE BLACK MAMBAAAAAAAA!!!!!!*
                     """);
             return getEffectiveAttack() * 5;
         } else {
@@ -202,8 +202,15 @@ public class Player extends Character {
         increaseBaseDefence(5);
         setHealth(getMaxHealth());
 
-        System.out.println("\nFINAL FADE BOOST ACTIVATED!");
-        System.out.println(getName() + " has evolved before the Final Fade.");
+        System.out.println("""
+                *The deeper Asegun walks into the Final Fade...*
+
+                *the more the darkness begins to recognise him.*
+
+                *Power flows into his body.*
+
+                DIVINE ASCENSION
+                """);
         System.out.println("Max HP +200 | Attack +10 | Defence +5");
         showStats();
     }

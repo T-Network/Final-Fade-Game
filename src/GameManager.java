@@ -25,24 +25,24 @@ public class GameManager {
                                     FINAL FADE
                 ==================================================
 
-                No one remembers when the gates first appeared.
+                *No one remembers when the gates first appeared.*
 
-                Only that humanity began to disappear soon after.
+                *Only that humanity began to disappear soon after.*
 
-                The deeper the dungeon...
-                the fewer who returned.
+                *The deeper the dungeon...*
+                *the fewer who returned.*
 
-                Most hunters died forgotten.
+                *Most hunters died forgotten.*
 
-                Others returned changed.
+                *Others returned changed.*
 
-                But one name continued to climb.
+                *But one name continued to climb.*
 
-                Asegun.
+                *Asegun.*
 
-                And somewhere in the darkness...
+                *And somewhere in the darkness...*
 
-                something began waiting for him.
+                *something began waiting for him.*
 
                 ==================================================
                 """);
@@ -98,8 +98,8 @@ public class GameManager {
 
     private void runBossGauntlet(EnemyFactory factory, BattleSystem battleSystem) {
         System.out.println("\n===== FINAL FLOOR: THE FINAL FADE =====");
-        System.out.println("There are no more ordinary enemies.");
-        System.out.println("Only Rulers remain.");
+        System.out.println("*There are no more ordinary enemies.*");
+        System.out.println("*Only Rulers remain.*");
 
         player.Ascension();
 
@@ -129,11 +129,11 @@ public class GameManager {
         System.out.println("\nYou are VICTORIOUS! " + player.getName() + " conquered THE FINAL FADE!");
         player.showStats();
 
-        System.out.println("\nAs the final Monarch falls, the dungeon goes silent.");
-        System.out.println("For the first time, the darkness feels afraid.");
-        System.out.println("\nThen a voice whispers from beneath the throne...");
-        System.out.println("\"You were never meant to reach this far.\"");
-        System.out.println("\nA deeper gate opens.");
-        System.out.println("To be continued...");
+        System.out.println("\n*As the final Monarch falls, the dungeon goes silent.*");
+        System.out.println("*For the first time, the darkness feels afraid.*");
+        System.out.println("\n*Then a voice whispers from beneath the throne...*");
+        System.out.println("*\"You were never meant to reach this far.\"*");
+        System.out.println("\n*A deeper gate opens.*");
+        System.out.println("*To be continued...*");
     }
 }
