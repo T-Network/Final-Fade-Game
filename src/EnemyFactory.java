@@ -47,4 +47,18 @@ public class EnemyFactory {
             return new BossEnemy("Dungeon Monarch", 320, 52, 15, 300);
         }
     }
+
+    public Enemy createGauntletBoss(int bossNumber) {
+    if (bossNumber == 1) {
+        return new BossEnemy("The One Who Holds the Final Key", 650, 70, 25, 300, 2, 0);
+    } else if (bossNumber == 2) {
+        return new BossEnemy("The World Devourer", 850, 75, 35, 350, 1, 25);
+    } else if (bossNumber == 3) {
+        return new BossEnemy("The Thousand-Eyed Horror", 700, 110, 15, 400, 1, 0);
+    } else if (bossNumber == 4) {
+        return new BossEnemy("The Bell of Extinction", 900, 60, 30, 450, 3, 0);
+    } else {
+        return new BossEnemy("The Dragonbane Emperor", 1400, 70, 45, 700, 3, 20);
+    }
+}
 }

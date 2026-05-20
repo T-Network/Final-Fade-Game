@@ -22,8 +22,13 @@ public class GameManager {
         System.out.println("Player created: " + player.getName());
         player.showStats();
 
-        for (int floorNumber = 1; floorNumber <= 4; floorNumber++) {
+        for (int floorNumber = 1; floorNumber <= 5; floorNumber++) {
             System.out.println("\n===== FLOOR " + floorNumber + " =====");
+
+            if (floorNumber == 5) {
+                runBossGauntlet(factory, battleSystem);
+                return;
+            }
 
             for (int fightNumber = 1; fightNumber <= 3; fightNumber++) {
                 System.out.println("Fight " + fightNumber);
@@ -59,6 +64,48 @@ public class GameManager {
             player.floorReset();
         }
 
-        System.out.println("\nYou are VICTORIOUS! " + player.getName() + " has cleared the dungeon!");
+        //System.out.println("\nYou are VICTORIOUS! " + player.getName() + " has cleared the dungeon!");
+    }
+
+    private void runBossGauntlet(EnemyFactory factory, BattleSystem battleSystem) {
+        System.out.println("\n===== FINAL FLOOR: THE FINAL FADE =====");
+        System.out.println("There are no more ordinary enemies.");
+        System.out.println("Only Rulers remain.");
+
+        player.Ascension();
+
+        for (int bossNumber = 1; bossNumber <= 5; bossNumber++) {
+            System.out.println("\n===== MONARCH " + bossNumber + " =====");
+
+            Enemy boss = factory.createGauntletBoss(bossNumber);
+            battleSystem.startBattle(player, boss);
+
+            player.deactivateOverdrive();
+            player.deactivateReapersCalling();
+
+            if (!player.alive()) {
+                System.out.println("Game over. " + player.getName()
+                        + " was defeated in the FINAL FADE. Run the program again to restart (shortcut F5).");
+                return;
+            }
+
+            System.out.println(player.getName() + " defeated " + boss.getName() + "!");
+            
+
+            if (bossNumber < 5) {
+                player.floorReset();
+                System.out.println("The next Monarch steps forward...");
+            }
+        }
+
+        System.out.println("\nYou are VICTORIOUS! " + player.getName() + " conquered THE FINAL FADE!");
+        player.showStats();
+
+        System.out.println("\nAs the final Monarch falls, the dungeon goes silent.");
+        System.out.println("For the first time, the darkness feels afraid.");
+        System.out.println("\nThen a voice whispers from beneath the throne...");
+        System.out.println("\"You were never meant to reach this far.\"");
+        System.out.println("\nA deeper gate opens.");
+        System.out.println("To be continued...");
     }
 }

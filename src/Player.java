@@ -45,7 +45,7 @@ public class Player extends Character {
         increaseMaxHealth(25);
         increaseBaseAttack(5);
         increaseBaseDefence(2);
-        
+
         System.out.println("\nLEVEL UP! " + getName() + " reached Level " + level +
                 " | Max HP +25 | Attack +5 | Defence +2");
 
@@ -112,11 +112,11 @@ public class Player extends Character {
     }
 
     public boolean canUseReapersCalling() {
-        return getHealth() <= getMaxHealth() * 0.25 && !reapersCallingActive;
+        return getHealth() <= getMaxHealth() * 0.3 && !reapersCallingActive;
     }
 
     public void activateReapersCalling() {
-        if (getHealth() <= getMaxHealth() * 0.25) {
+        if (getHealth() <= getMaxHealth() * 0.3) {
             reapersCallingActive = true;
             System.out.println("REAPER'S CALLING ACTIVATED!");
         } else {
@@ -153,6 +153,18 @@ public class Player extends Character {
     public void floorReset() {
         setHealth(getMaxHealth());
         System.out.println(getName() + " activated Full Recovery. All stats are refreshed.");
+    }
+
+    public void Ascension() {
+        increaseMaxHealth(200);
+        increaseBaseAttack(10);
+        increaseBaseDefence(5);
+        setHealth(getMaxHealth());
+
+        System.out.println("\nFINAL FADE BOOST ACTIVATED!");
+        System.out.println(getName() + " has evolved before the Final Fade.");
+        System.out.println("Max HP +200 | Attack +10 | Defence +5");
+        showStats();
     }
 
 }

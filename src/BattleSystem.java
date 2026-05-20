@@ -16,13 +16,25 @@ public class BattleSystem {
                 break;
             }
 
-            int enemyDamage = enemy.getBaseAttack();
-            System.out.println(enemy.getName() + " attacks for " + enemyDamage);
-            player.takeDamage(enemyDamage);
+            int attackCount = 1;
+
+            if (enemy instanceof BossEnemy) {
+                attackCount = ((BossEnemy) enemy).getAttackCount();
+            }
+
+            for (int i = 1; i <= attackCount; i++) {
+                int enemyDamage = enemy.getBaseAttack();
+                System.out.println(enemy.getName() + " attacks for " + enemyDamage);
+                player.takeDamage(enemyDamage);
+
+                if (!player.alive()) {
+                    break;
+                }
+            }
 
             System.out.println("\n" + player.getName() + " HP: " + player.getHealth() + "/" + player.getMaxHealth());
             System.out.println(enemy.getName() + " HP: " + enemy.getHealth() + "/" + enemy.getMaxHealth());
-            
+
         }
     }
 
