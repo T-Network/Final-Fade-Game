@@ -6,6 +6,8 @@ public class BattleSystem {
 
     public void startBattle(Player player, Enemy enemy) {
         System.out.println("\n\nBattle Started: " + player.getName() + " vs " + enemy.getName());
+        System.out.println("\nEnemy Stats:");
+        enemy.showStats();
 
         while (player.alive() && enemy.alive()) {
             playerTurn(player, enemy);
@@ -39,64 +41,84 @@ public class BattleSystem {
     }
 
     private void playerTurn(Player player, Enemy enemy) {
-        System.out.println("\nChoose your action:");
-        System.out.println("1. Attack");
+        boolean validTurn = false;
 
-        if (player.canUseOverdrive()) {
-            System.out.println("2. Activate Overdrive");
-        }
+        while (!validTurn) {
+            System.out.println("\nChoose your action:");
+            System.out.println("1. Attack");
 
-        if (player.canUseReapersCalling()) {
-            System.out.println("3. Activate Reaper's Calling");
-        }
+            if (player.canUseOverdrive()) {
+                System.out.println("2. Activate Overdrive");
+            }
 
-        if (player.isReapersCallingActive()) {
-            System.out.println("4. Black Mamba");
-        }
+            if (player.canUseReapersCalling()) {
+                System.out.println("3. Activate Reaper's Calling");
+            }
 
-        int choice = scanner.nextInt();
+            if (player.isReapersCallingActive()) {
+                System.out.println("4. Black Mamba");
+            }
 
-        switch (choice) {
-            case 1:
-                int damage = player.getEffectiveAttack();
-                System.out.println(player.getName() + " attacks for " + damage);
-                enemy.takeDamage(damage);
-                break;
+            String input = scanner.nextLine();
 
-            case 2:
-                if (player.canUseOverdrive()) {
-                    player.activateOverdrive();
+            int choice;
 
-                    int overdriveDamage = player.getEffectiveAttack();
-                    System.out.println(player.getName() + " attacks in Overdrive for " + overdriveDamage);
-                    enemy.takeDamage(overdriveDamage);
-                } else {
-                    System.out.println("Overdrive is not available.");
-                }
-                break;
+            try {
+                choice = Integer.parseInt(input);
+            } catch (NumberFormatException e) {
+                System.out.println("Invalid input. Please enter a number.");
+                continue;
+            }
 
-            case 3:
-                if (player.canUseReapersCalling()) {
-                    player.activateReapersCalling();
-                    int reaperscallingDamage = player.getEffectiveAttack();
-                    System.out.println(player.getName() + " attacks in Reaper's Calling for " + reaperscallingDamage);
-                    enemy.takeDamage(reaperscallingDamage);
-                } else {
-                    System.out.println("Reaper's Calling is not available.");
-                }
-                break;
-            case 4:
-                if (player.isReapersCallingActive()) {
-                    int blackMambaDamage = player.useBlackMamba();
-                    enemy.takeDamage(blackMambaDamage);
-                } else {
-                    System.out.println("Black Mamba is not available.");
-                }
-                break;
+            switch (choice) {
+                case 1:
+                    int damage = player.getEffectiveAttack();
+                    System.out.println(player.getName() + " attacks for " + damage);
+                    enemy.takeDamage(damage);
+                    validTurn = true;
+                    break;
 
-            default:
-                System.out.println("Invalid choice.");
-                break;
+                case 2:
+                    if (player.canUseOverdrive()) {
+                        player.activateOverdrive();
+
+                        int overdriveDamage = player.getEffectiveAttack();
+                        System.out.println(player.getName() + " attacks in Overdrive for " + overdriveDamage);
+                        enemy.takeDamage(overdriveDamage);
+                        validTurn = true;
+                    } else {
+                        System.out.println("Overdrive is not available. Choose another action.");
+                    }
+                    break;
+
+                case 3:
+                    if (player.canUseReapersCalling()) {
+                        player.activateReapersCalling();
+
+                        int reaperscallingDamage = player.getEffectiveAttack();
+                        System.out
+                                .println(player.getName() + " attacks in Reaper's Calling for " + reaperscallingDamage);
+                        enemy.takeDamage(reaperscallingDamage);
+                        validTurn = true;
+                    } else {
+                        System.out.println("Reaper's Calling is not available. Choose another action.");
+                    }
+                    break;
+
+                case 4:
+                    if (player.isReapersCallingActive()) {
+                        int blackMambaDamage = player.useBlackMamba();
+                        enemy.takeDamage(blackMambaDamage);
+                        validTurn = true;
+                    } else {
+                        System.out.println("Black Mamba is not available. Choose another action.");
+                    }
+                    break;
+
+                default:
+                    System.out.println("Invalid choice. Choose another action.");
+                    break;
+            }
         }
     }
 }
