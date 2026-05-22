@@ -1,11 +1,13 @@
 public class GameManager {
     private static GameManager instance;
     private Player player;
-    //Main player stats
+
+    // Main player stats
     private GameManager() {
         player = new Player("Asegun", 100, 25, 5);
     }
-    //Game environment
+
+    // Game environment
     public static GameManager getInstance() {
         if (instance == null) {
             instance = new GameManager();
@@ -13,7 +15,8 @@ public class GameManager {
 
         return instance;
     }
-    //Game start
+
+    // Game start
     public void startGame() {
         EnemyFactory factory = new EnemyFactory();
         BattleSystem battleSystem = new BattleSystem();
@@ -49,7 +52,7 @@ public class GameManager {
 
         System.out.println("Player created: " + player.getName());
         player.showStats();
-        //Level generator             
+        // Level generator
         for (int floorNumber = 1; floorNumber <= 5; floorNumber++) {
             System.out.println("\n===== FLOOR " + floorNumber + " =====");
 
@@ -92,9 +95,9 @@ public class GameManager {
             player.floorReset();
         }
 
-
     }
-    //Runs final level after all other levels are complete
+
+    // Runs final level after all other levels are complete
     private void runBossGauntlet(EnemyFactory factory, BattleSystem battleSystem) {
         System.out.println("\n===== FINAL FLOOR: THE FINAL FADE =====");
         System.out.println("*There are no more ordinary enemies.*");
@@ -110,7 +113,7 @@ public class GameManager {
 
             player.deactivateOverdrive();
             player.deactivateReapersCalling();
-            //Ends if player dies
+            // Ends if player dies
             if (!player.alive()) {
                 System.out.println("Game over. " + player.getName()
                         + " was defeated in the FINAL FADE. Run the program again to restart (shortcut F5).");

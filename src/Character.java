@@ -12,7 +12,8 @@ public class Character {
         this.baseAttack = baseAttack;
         this.baseDefence = baseDefence;
     }
-    //Show stats of entities
+
+    // Show stats of entities
     public void showStats() {
         System.out.println(getName()
                 + " | HP " + getHealth() + "/" + getMaxHealth()
@@ -43,7 +44,8 @@ public class Character {
     public int getBaseDefence() {
         return baseDefence;
     }
-    //Damage system
+
+    // Damage system
     public void takeDamage(int incomingDamage) {
         int finalDamage = incomingDamage - baseDefence;
 
@@ -59,7 +61,7 @@ public class Character {
 
         System.out.println(name + " took " + finalDamage + " damage.");
     }
-    
+
     protected void setHealth(int newHealth) {
         if (newHealth < 0) {
             health = 0;

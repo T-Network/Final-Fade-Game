@@ -3,21 +3,22 @@ import java.util.Scanner;
 public class BattleSystem {
 
     private Scanner scanner = new Scanner(System.in);
-//Start Game
+
+    // Start Game
     public void startBattle(Player player, Enemy enemy) {
         System.out.println("\n\nBattle Started: " + player.getName() + " vs " + enemy.getName());
         System.out.println("\nEnemy Stats:");
         enemy.showStats();
-        //Turn base battle system
+        // Turn base battle system
         while (player.alive() && enemy.alive()) {
             playerTurn(player, enemy);
-            //End game when player dies
+            // End game when player dies
             if (!enemy.alive()) {
                 System.out.println(enemy.getName() + " defeated!");
                 player.xpGain(enemy.getXpReward());
                 break;
             }
-            //Multi attack system
+            // Multi attack system
             int attackCount = 1;
 
             if (enemy instanceof BossEnemy) {
@@ -39,10 +40,11 @@ public class BattleSystem {
 
         }
     }
-    //Player Battle menu
+
+    // Player Battle menu
     private void playerTurn(Player player, Enemy enemy) {
         boolean validTurn = false;
-        //Battle display
+        // Battle display
         while (!validTurn) {
             System.out.println("\nChoose your action: (Number)");
             System.out.println("0. Help");
@@ -63,14 +65,14 @@ public class BattleSystem {
             String input = scanner.nextLine();
 
             int choice;
-            //Input error testing
+            // Input error testing
             try {
                 choice = Integer.parseInt(input);
             } catch (NumberFormatException e) {
                 System.out.println("Invalid input. Please enter a number.");
                 continue;
             }
-            //Battle menu options
+            // Battle menu options
             switch (choice) {
                 case 0:
                     System.out.println("\n===== HELP MENU =====");

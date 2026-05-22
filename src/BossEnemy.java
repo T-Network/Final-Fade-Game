@@ -22,7 +22,8 @@ public class BossEnemy extends Enemy {
     public int getDamageReduction() {
         return damageReduction;
     }
-    //Damage reduction ability
+
+    // Damage reduction ability
     @Override
     public void takeDamage(int damage) {
         int reducedDamage = Math.max(1, damage - damageReduction);
