@@ -1,5 +1,6 @@
-
 package tests;
+/* 
+
 import src.BattleSystem;
 import src.BossEnemy;
 import src.Character;
@@ -8,9 +9,12 @@ import src.EnemyFactory;
 import src.GameManager;
 import src.Main;
 import src.Player;
+*/
 
-
-
+import BossEnemy;
+import Enemy;
+import EnemyFactory;
+import Player;
 
 public class GameTests {
 
